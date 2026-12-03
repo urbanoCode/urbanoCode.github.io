@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Essência — Salão de Beleza em Campo Bom, RS</title>
+<meta name="description" content="Cabelo, unhas e estética em Campo Bom. Agende seu horário pelo WhatsApp em menos de 1 minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F2; --ink:#232323; --rose:#B76E79; --rose-dark:#9d5561;
+    --card:#ffffff; --muted:#6f6a64; --line:#eadfd8;
+    --shadow:0 10px 30px rgba(35,35,35,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2}
+  img{max-width:100%;display:block}
+  a{text-decoration:none}
+  .container{width:min(1120px,92%);margin:0 auto}
+  section{padding:84px 0}
+
+  /* Header */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--ink)}
+  .logo span{color:var(--rose)}
+  .menu{display:flex;gap:26px;list-style:none}
+  .menu a{color:var(--ink);font-size:.95rem;font-weight:500;transition:color .25s ease}
+  .menu a:hover{color:var(--rose)}
+  .btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;cursor:pointer;border:none}
+  .btn-rose{background:var(--rose);color:#fff}
+  .btn-rose:hover{background:var(--rose-dark);transform:translateY(-2px);box-shadow:0 12px 24px rgba(183,110,121,.35)}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-outline:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-2px)}
+  .btn-wa{background:#25D366;color:#08351b}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(37,211,102,.35)}
+  .nav .btn{padding:10px 20px}
+  .burger{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+  /* Hero */
+  .hero{padding:150px 0 84px;background:linear-gradient(180deg,#f6ecec 0%,var(--bg) 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:18px}
+  .hero h1 em{color:var(--rose);font-style:italic}
+  .hero p{font-size:1.12rem;color:var(--muted);margin-bottom:30px;max-width:34rem}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-img{border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+  .hero-img img{width:100%;height:520px;object-fit:cover;transition:transform .8s ease}
+  .hero-img:hover img{transform:scale(1.04)}
+
+  /* Animação de entrada do hero */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  .fade-up{opacity:0;animation:fadeUp .9s ease forwards}
+  .delay-1{animation-delay:.15s}.delay-2{animation-delay:.3s}.delay-3{animation-delay:.45s}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  .section-head{text-align:center;max-width:640px;margin:0 auto 48px}
+  .section-head .tag{color:var(--rose);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin:10px 0 12px}
+  .section-head p{color:var(--muted)}
+
+  /* Serviços */
+  .grid-services{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .35s ease,box-shadow .35s ease;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(183,110,121,.18)}
+  .card h3{font-size:1.25rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.94rem;flex:1}
+  .price{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--rose);font-weight:700;margin:16px 0}
+  .price small{font-size:.8rem;color:var(--muted);font-family:'Inter',sans-serif;font-weight:500}
+  .card .btn{text-align:center;padding:10px 18px;font-size:.9rem}
+
+  /* Galeria */
+  .gallery{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .grid-gallery figure{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .grid-gallery img{width:100%;height:280px;object-fit:cover;transition:transform .6s ease}
+  .grid-gallery figure:hover img{transform:scale(1.07)}
+
+  /* Sobre */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .about-grid img{border-radius:24px;height:440px;width:100%;object-fit:cover;box-shadow:var(--shadow)}
+  .diffs{display:grid;gap:16px;margin-top:28px}
+  .diff{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:transform .3s ease,box-shadow .3s ease}
+  .diff:hover{transform:translateX(6px);box-shadow:var(--shadow)}
+  .diff .ico{font-size:1.5rem;line-height:1}
+  .diff h3{font-size:1.05rem;font-family:'Inter',sans-serif;font-weight:700}
+  .diff p{color:var(--muted);font-size:.92rem}
+
+  /* Depoimentos */
+  .testimonials{background:linear-gradient(180deg,#f6ecec,var(--bg))}
+  .grid-testi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .testi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .35s ease,box-shadow .35s ease}
+  .testi:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(183,110,121,.18)}
+  .stars{color:#e8a13a;letter-spacing:3px;margin-bottom:12px}
+  .testi p{color:#44403c;font-size:.97rem}
+  .testi .who{margin-top:16px;font-weight:700}
+  .testi .who small{display:block;color:var(--muted);font-weight:500}
+
+  /* Contato */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .info-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px}
+  .info-box h3{margin-bottom:16px;font-size:1.3rem}
+  .info-box li{list-style:none;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+  .info-box li:last-child{border-bottom:none}
+  .info-box .lbl{color:var(--muted)}
+  .cta-box{background:var(--rose);color:#fff;border-radius:18px;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .cta-box h3{color:#fff;font-size:1.6rem}
+  .cta-box .btn{align-self:flex-start;background:#fff;color:var(--rose-dark)}
+  .cta-box .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.2)}
+
+  footer{background:#232323;color:#d8d2cc;padding:38px 0;text-align:center}
+  footer .logo{color:#fff}
+  footer p{font-size:.9rem;color:#a39d96;margin-top:6px}
+
+  /* Botão flutuante WhatsApp */
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .25s ease}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.45);opacity:0}100%{transform:scale(1.45);opacity:0}}
+
+  @media (max-width:860px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-img img{height:340px}
+    .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:18px 5%;border-bottom:1px solid var(--line);gap:14px}
+    .menu.open{display:flex}
+    .burger{display:block}
+    .nav .btn{display:none}
+    section{padding:60px 0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+    .fade-up,.reveal{opacity:1;transform:none}
+    .wa-float::after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#inicio">Studio <span>Essência</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Agendar horário</a>
+    <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <h1 class="fade-up">Beleza que realça <em>quem você já é</em></h1>
+      <p class="fade-up delay-1">Cabelo, unhas e estética em Campo Bom — agende seu horário em menos de 1 minuto.</p>
+      <div class="hero-actions fade-up delay-2">
+        <a class="btn btn-wa" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <div class="hero-img fade-up delay-1">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="Interior de salão de beleza elegante">
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Nossos serviços</span>
+      <h2>Cuidado completo, do cabelo às unhas</h2>
+      <p>Escolha o serviço e agende direto pelo WhatsApp — sem espera e sem complicação.</p>
+    </div>
+    <div class="grid-services">
+      <article class="card reveal">
+        <h3>Corte feminino</h3>
+        <p>Corte personalizado para o seu estilo e tipo de fio, com finalização e dicas de cuidado em casa.</p>
+        <div class="price">R$ 80</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Corte%20feminino%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+      <article class="card reveal">
+        <h3>Escova</h3>
+        <p>Escova modelada ou lisa com brilho intenso e proteção térmica para um acabamento impecável.</p>
+        <div class="price">R$ 60</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Escova%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+      <article class="card reveal">
+        <h3>Coloração</h3>
+        <p>Coloração, mechas e luzes com produtos profissionais que tratam enquanto colorem.</p>
+        <div class="price"><small>a partir de</small> R$ 180</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Colora%C3%A7%C3%A3o%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+      <article class="card reveal">
+        <h3>Hidratação profunda</h3>
+        <p>Tratamento intensivo que devolve maciez, força e brilho aos fios danificados ou ressecados.</p>
+        <div class="price">R$ 90</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Hidrata%C3%A7%C3%A3o%20profunda%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+      <article class="card reveal">
+        <h3>Manicure</h3>
+        <p>Cutilagem cuidadosa, esmaltação perfeita e uma seleção de cores para todos os estilos.</p>
+        <div class="price">R$ 45</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Manicure%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+      <article class="card reveal">
+        <h3>Pedicure</h3>
+        <p>Cuidado completo para os pés: esfoliação, hidratação e esmaltação com acabamento delicado.</p>
+        <div class="price">R$ 55</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Pedicure%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+      <article class="card reveal">
+        <h3>Design de sobrancelhas</h3>
+        <p>Desenho personalizado que valoriza o formato do seu rosto e realça o olhar.</p>
+        <div class="price">R$ 40</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Design%20de%20sobrancelhas%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+      <article class="card reveal">
+        <h3>Maquiagem social</h3>
+        <p>Make completa para festas, formaturas e eventos, com duração prolongada e acabamento profissional.</p>
+        <div class="price">R$ 150</div>
+        <a class="btn btn-rose" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20Maquiagem%20social%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Quero esse</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Galeria</span>
+      <h2>Trabalhos que falam por nós</h2>
+      <p>Um pouco do que criamos todos os dias no Studio Essência.</p>
+    </div>
+    <div class="grid-gallery">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80" alt="Cabelo sendo cuidado em salão de beleza" loading="lazy"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Unhas esmaltadas em tons rosé" loading="lazy"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" alt="Maquiagem profissional sendo aplicada" loading="lazy"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" alt="Penteado elegante finalizado" loading="lazy"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="Retrato com maquiagem e cabelo produzidos" loading="lazy"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=800&q=80" alt="Detalhe de unhas bem feitas" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container about-grid">
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" alt="Equipe de salão de beleza trabalhando">
+    </div>
+    <div class="reveal">
+      <span class="tag" style="color:var(--rose);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem">Sobre nós</span>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem);margin:10px 0 14px">Um espaço pensado para você se sentir bem</h2>
+      <p style="color:var(--muted)">No coração de Campo Bom, o Studio Essência nasceu para unir técnica, acolhimento e produtos de alta performance. Aqui, cada atendimento é personalizado: ouvimos o que você quer, indicamos o melhor para o seu tipo de cabelo e pele e cuidamos de cada detalhe para você sair daqui se sentindo renovada.</p>
+      <div class="diffs">
+        <div class="diff">
+          <span class="ico">💬</span>
+          <div>
+            <h3>Agendamento fácil pelo WhatsApp</h3>
+            <p>Marque seu horário em menos de 1 minuto, direto do celular, sem telefonemas.</p>
+          </div>
+        </div>
+        <div class="diff">
+          <span class="ico">✂️</span>
+          <div>
+            <h3>Profissionais especializados</h3>
+            <p>Equipe em constante atualização nas técnicas mais atuais de cabelo, unhas e estética.</p>
+          </div>
+        </div>
+        <div class="diff">
+          <span class="ico">🌿</span>
+          <div>
+            <h3>Produtos premium</h3>
+            <p>Trabalhamos com linhas profissionais selecionadas, para resultado bonito e duradouro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials" id="depoimentos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Depoimentos</span>
+      <h2>Quem conhece, recomenda</h2>
+      <p>Avaliação média de 5 estrelas das nossas clientes.</p>
+    </div>
+    <div class="grid-testi">
+      <article class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Fiz coloração e hidratação e meu cabelo nunca esteve tão bonito. O atendimento é impecável do início ao fim — virei cliente fiel!"</p>
+        <div class="who">Mariana S.<small>Cliente de coloração</small></div>
+      </article>
+      <article class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Agendei pelo WhatsApp em menos de um minuto e fui atendida no horário certinho. A manicure é perfeita, dura a semana inteira."</p>
+        <div class="who">Juliana R.<small>Cliente de manicure e pedicure</small></div>
+      </article>
+      <article class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Fiz maquiagem e penteado para minha formatura e recebi elogios a noite toda. Ambiente lindo e equipe super acolhedora."</p>
+        <div class="who">Fernanda L.<small>Cliente de maquiagem social</small></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Contato</span>
+      <h2>Horários e onde estamos</h2>
+      <p>Passe para um café ou agende seu horário — será um prazer receber você.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info-box reveal">
+        <h3>Horários de funcionamento</h3>
+        <ul>
+          <li><span class="lbl">Segunda a sexta</span><strong>9h às 19h</strong></li>
+          <li><span class="lbl">Sábado</span><strong>8h às 17h</strong></li>
+          <li><span class="lbl">Domingo</span><strong>Fechado</strong></li>
+        </ul>
+        <h3 style="margin-top:26px">Endereço e telefone</h3>
+        <ul>
+          <li><span class="lbl">Endereço</span><strong>Rua Exemplo, 123 — Centro, Campo Bom/RS</strong></li>
+          <li><span class="lbl">WhatsApp</span><strong>(51) 99999-0000</strong></li>
+          <li><span class="lbl">Instagram</span><strong>@studioessencia</strong></li>
+        </ul>
+      </div>
+      <div class="cta-box reveal">
+        <h3>Pronta para o seu momento de cuidado?</h3>
+        <p>Chame no WhatsApp, escolha o serviço e garanta seu horário. Respondemos rapidinho!</p>
+        <a class="btn" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">Studio <span>Essência</span></div>
+    <p>Cabelo, unhas e estética em Campo Bom/RS · Siga a gente no Instagram <strong style="color:#fff">@studioessencia</strong></p>
+    <p>© 2026 Studio Essência — Página demonstrativa criada pela Corvex Labs.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5551999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Ess%C3%AAncia." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.3.7 2.8 1 4.3 1 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.4 0-2.7-.4-3.9-1.1l-.3-.2-2.9 1.1 1.2-2.8-.2-.3c-.8-1.2-1.2-2.6-1.2-4C8.7 11 11.9 7.8 16 7.8S23.3 11 23.3 15 20.1 24.8 16 24.8zm4.6-6.6c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+  // Scroll reveal com IntersectionObserver
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
